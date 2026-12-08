@@ -13,6 +13,30 @@
 
 </div>
 
+
+---
+
+## ♟️ CHESS GAME — SFL ROBOTICS
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/CHESS-STRATEGY%20GAME-06b6d4?style=for-the-badge&logo=lichess&logoColor=white"/>
+
+### THINK SMART. PLAY STRATEGICALLY.
+
+A chess game project by SAEFUL MUSLIM.
+
+♟️ Classic Chess  
+🧠 Strategic Thinking  
+⚔️ White vs Black  
+🏆 Challenge Your Skills
+
+**[♟️ PLAY CHESS GAME](chess/index.html)**
+
+</div>
+
+---
+
 ---
 
 ## 👨‍💻 ABOUT ME
