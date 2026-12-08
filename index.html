@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SFL ROBOTICS | GAME CENTER</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<style>
+:root{--bg:#050b16;--panel:#101c30;--cyan:#00d9ff;--text:#eaf6ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#12345a,#050b16 55%);color:var(--text);font-family:Arial,sans-serif}
+header{text-align:center;padding:35px 15px 20px}
+header h1{font-size:clamp(28px,5vw,48px);color:var(--cyan);letter-spacing:3px;margin:5px}
+header p{color:#9bbbd3}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px}
+button{cursor:pointer;border:1px solid #167da5;background:#102b46;color:white;border-radius:9px;padding:11px 17px;font-weight:bold}
+button:hover{background:#075985}
+button:disabled{opacity:.4;cursor:not-allowed}
+.active{background:#087da5!important}
+main{max-width:1100px;margin:auto;padding:15px}
+.panel{background:#0c1729;border:1px solid #16486a;border-radius:18px;padding:20px;margin-bottom:22px;box-shadow:0 10px 35px #0008}
+.game{display:none}.game.show{display:block}
+h2{color:var(--cyan);text-align:center}
+.status{text-align:center;padding:12px;color:#a8eaff;min-height:40px}
+.chess-wrap{display:flex;justify-content:center;align-items:flex-start;gap:20px;flex-wrap:wrap}
+#chessboard{display:grid;grid-template-columns:repeat(8,1fr);width:min(88vw,480px);aspect-ratio:1;border:5px solid #213c55;border-radius:5px;overflow:hidden}
+.square{border:0;border-radius:0;padding:0;display:flex;align-items:center;justify-content:center;font-size:clamp(25px,6vw,48px);position:relative}
+.light{background:#e9d5b5;color:#111}.dark{background:#78916d;color:#111}
+.square.selected{box-shadow:inset 0 0 0 5px #00d9ff}
+.square.target:after{content:"";width:23%;height:23%;background:#087b48aa;border-radius:50%;position:absolute}
+.square.capture:after{content:"";position:absolute;inset:4px;border:4px solid #d83b3b;border-radius:50%}
+.sidebox{min-width:180px;max-width:260px;flex:1}
+.moves{max-height:190px;overflow:auto;background:#07111f;padding:10px;border-radius:8px;line-height:1.8}
+.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.ludo-info{text-align:center;color:#b6d7e8}
+.dice{font-size:55px;text-align:center;margin:10px}
+#ludoPlayers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.player{padding:13px;border-radius:12px;background:#14243a;border:2px solid transparent}
+.player.turn{border-color:var(--cyan);box-shadow:0 0 15px #00d9ff55}
+.pieces{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.piece{font-size:26px;padding:7px;background:#07111f;border-radius:8px}
+.piece:disabled{opacity:.4}
+.red{color:#ff6666}.green{color:#4ee58a}.yellow{color:#ffe16a}.blue{color:#69baff}
+.track{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;margin:18px auto;max-width:650px}
+.cell{aspect-ratio:1;background:#172b42;border:1px solid #28445f;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:clamp(10px,2.5vw,20px);position:relative}
+.cell.safe{background:#28536a}
+.cell .mini{font-size:clamp(10px,2vw,17px)}
+footer{text-align:center;padding:25px;color:#7997ad}
+.profile{text-align:center;line-height:1.9}
+.tag{display:inline-block;padding:6px 10px;margin:4px;border:1px solid #167da5;border-radius:20px;color:#9eeaff}
+</style>
+</head>
+<body>
+<header>
+ <h1>♟ SFL ROBOTICS</h1>
+ <p>SAEFUL MUSLIM | GAME CENTER</p>
+ <p>LEARN • PLAY • CREATE • INNOVATE</p>
+</header>
+
+<nav>
+ <button class="active" onclick="showGame('chess',this)">♟ CHESS GAME</button>
+ <button onclick="showGame('ludo',this)">🎲 LUDO GAME</button>
+ <button onclick="showGame('profile',this)">⚡ ABOUT ME</button>
+</nav>
+
+<main>
+<section id="chess" class="panel game show">
+ <h2>♟ CHESS ARENA</h2>
+ <div class="status" id="chessStatus">Memuat permainan catur...</div>
+ <div class="chess-wrap">
+  <div id="chessboard"></div>
+  <div class="sidebox">
+   <h3>GAME CONTROL</h3>
+   <p id="chessTurn">Giliran Putih</p>
+   <div class="controls">
+    <button onclick="undoChess()">↶ Undo</button>
+    <button onclick="resetChess()">⟳ Restart</button>
+   </div>
+   <h3>RIWAYAT LANGKAH</h3>
+   <div class="moves" id="chessMoves">Belum ada langkah.</div>
+   <p style="color:#91b5ce;font-size:13px">Pilih bidak, lalu pilih kotak tujuan yang disorot. Catur dimainkan dua orang secara bergantian pada satu perangkat.</p>
+  </div>
+ </div>
+</section>
+
+<section id="ludo" class="panel game">
+ <h2>🎲 LUDO ARENA</h2>
+ <p class="ludo-info">Lempar dadu, keluarkan pion dengan angka 6, lalu capai FINISH!</p>
+ <div class="dice" id="dice">⚄</div>
+ <div class="status" id="ludoStatus">Giliran Merah. Tekan tombol lempar dadu.</div>
+ <div class="controls">
+  <button id="rollBtn" onclick="rollDice()">🎲 LEMPAR DADU</button>
+  <button onclick="resetLudo()">⟳ MULAI ULANG</button>
+ </div>
+ <div id="ludoPlayers"></div>
+ <h3 style="text-align:center;color:#9eeaff">PAPAN PERJALANAN LUDO</h3>
+ <div class="track" id="track"></div>
+ <p class="ludo-info">Aturan: angka 6 untuk keluar dari markas. Jika mendarat di petak pion lawan, pion lawan kembali ke markas. Pion harus mencapai FINISH dengan angka yang tepat.</p>
+</section>
+
+<section id="profile" class="panel game">
+ <h2>⚡ ABOUT SAEFUL MUSLIM</h2>
+ <div class="profile">
+  <h1 style="color:#00d9ff">SAEFUL MUSLIM</h1>
+  <h3>SFL ROBOTICS | ENGINEERING & CREATIVE TECHNOLOGY</h3>
+  <p>Teknologi, kreativitas, dan rekayasa untuk membangun solusi nyata.</p>
+  <span class="tag">Automotive Repair</span>
+  <span class="tag">Autodesk 3ds Max</span>
+  <span class="tag">3D Modeling</span>
+  <span class="tag">Arduino</span>
+  <span class="tag">Electronics</span>
+  <span class="tag">Robotics</span>
+  <span class="tag">HTML CSS JavaScript</span>
+  <span class="tag">Python</span>
+  <span class="tag">VS Code</span>
+  <h3>MY PROJECTS</h3>
+  <p>🤖 Robotics & Automation</p>
+  <p>⚡ RGB Monitoring System</p>
+  <p>🦾 Robotic Welding Simulator</p>
+  <p>🧊 3D Design & Modeling</p>
+  <p>💻 Web Application Development</p>
+  <a href="https://github.com/saipulmuslim378-jpg" style="color:#00d9ff">VISIT MY GITHUB</a>
+ </div>
+</section>
+</main>
+
+<footer>© 2026 SAEFUL MUSLIM | SFL ROBOTICS — THINK BEYOND LIMITS</footer>
+
+<script>
+function showGame(id,btn){
+ document.querySelectorAll('.game').forEach(x=>x.classList.remove('show'));
+ document.getElementById(id).classList.add('show');
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
+}
+
+/* ================= CHESS ================= */
+let chess = new Chess();
+let selected = null;
+let legalTargets = [];
+
+const files = ['a','b','c','d','e','f','g','h'];
+const pieceSymbols = {
+ wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',
+ bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'
+};
+
+function drawChess(){
+ const board=document.getElementById('chessboard');
+ board.innerHTML='';
+ const rows=chess.board();
+ rows.forEach((row,r)=>{
+  row.forEach((piece,c)=>{
+   const sq=files[c]+(8-r);
+   const btn=document.createElement('button');
+   btn.className='square '+((r+c)%2===0?'light':'dark');
+   if(selected===sq)btn.classList.add('selected');
+   if(legalTargets.includes(sq))btn.classList.add(piece?'capture':'target');
+   btn.textContent=piece?pieceSymbols[piece.color+piece.type]:'';
+   btn.setAttribute('aria-label',sq);
+   btn.onclick=()=>clickSquare(sq);
+   board.appendChild(btn);
+  });
+ });
+ document.getElementById('chessTurn').textContent='Giliran: '+(chess.turn()==='w'?'Putih':'Hitam');
+ document.getElementById('chessMoves').textContent=chess.history().join(' ')||'Belum ada langkah.';
+ let status='Giliran '+(chess.turn()==='w'?'Putih':'Hitam');
+ if(chess.in_checkmate())status='SKAKMAT! '+(chess.turn()==='w'?'Hitam':'Putih')+' menang!';
+ else if(chess.in_draw())status='Permainan seri!';
+ else if(chess.in_check())status+=' — SKAK!';
+ document.getElementById('chessStatus').textContent=status;
+}
+function clickSquare(sq){
+ if(chess.game_over())return;
+ if(selected && legalTargets.includes(sq)){
+  const move=chess.move({from:selected,to:sq,promotion:'q'});
+  if(move){selected=null;legalTargets=[];drawChess();return;}
+ }
+ const piece=chess.get(sq);
+ if(piece && piece.color===chess.turn()){
+  selected=sq;
+  legalTargets=chess.moves({square:sq,verbose:true}).map(m=>m.to);
+ }else{selected=null;legalTargets=[];}
+ drawChess();
+}
+function resetChess(){chess.reset();selected=null;legalTargets=[];drawChess();}
+function undoChess(){chess.undo();selected=null;legalTargets=[];drawChess();}
+drawChess();
+
+/* ================= LUDO ================= */
+const colors=[
+ {name:'Merah',css:'red',symbol:'🔴'},
+ {name:'Hijau',css:'green',symbol:'🟢'},
+ {name:'Kuning',css:'yellow',symbol:'🟡'},
+ {name:'Biru',css:'blue',symbol:'🔵'}
+];
+let players=[];
+let turn=0,dice=0,waiting=false,finished=false;
+
+function newPlayers(){
+ return colors.map((c,i)=>({ ...c,active:i<4,tokens:[-1,-1,-1,-1],start:i*13 }));
+}
+function resetLudo(){
+ players=newPlayers();turn=0;dice=0;waiting=false;finished=false;
+ document.getElementById('dice').textContent='⚄';
+ document.getElementById('ludoStatus').textContent='Giliran Merah. Lempar dadu!';
+ drawLudo();
+}
+function rollDice(){
+ if(waiting||finished)return;
+ dice=Math.floor(Math.random()*6)+1;
+ document.getElementById('dice').textContent=['','⚀','⚁','⚂','⚃','⚄','⚅'][dice];
+ const p=players[turn];
+ const can=p.tokens.some(t=>(t===-1&&dice===6)||(t>=0&&t<57&&t+dice<=57));
+ if(!can){
+  document.getElementById('ludoStatus').textContent=p.name+' mendapat '+dice+'. Tidak ada langkah. Giliran berikutnya.';
+  waiting=true;setTimeout(nextTurn,900);return;
+ }
+ waiting=true;
+ document.getElementById('ludoStatus').textContent=p.name+' mendapat '+dice+'. Pilih pion yang ingin digerakkan.';
+ drawLudo();
+}
+function moveToken(pi,ti){
+ if(!waiting||finished||pi!==turn)return;
+ let p=players[pi],old=p.tokens[ti],next;
+ if(old===-1){if(dice!==6)return;next=0;}
+ else{next=old+dice;if(next>57)return;}
+ p.tokens[ti]=next;
+ if(next>=0&&next<51){
+  const absolute=(p.start+next)%52;
+  players.forEach((other,oi)=>{
+   if(oi===pi)return;
+   other.tokens=other.tokens.map(t=>{
+    if(t>=0&&t<51&&(other.start+t)%52===absolute)return -1;
+    return t;
+   });
+  });
+ }
+ if(p.tokens.every(t=>t===57)){
+  finished=true;
+  document.getElementById('ludoStatus').textContent='🏆 '+p.name+' MENANG! Semua pion mencapai FINISH!';
+  drawLudo();return;
+ }
+ if(dice===6){waiting=false;document.getElementById('ludoStatus').textContent=p.name+' mendapat angka 6! Lempar lagi.';}
+ else nextTurn();
+ drawLudo();
+}
+function nextTurn(){
+ turn=(turn+1)%4;waiting=false;dice=0;
+ document.getElementById('dice').textContent='⚄';
+ document.getElementById('ludoStatus').textContent='Giliran '+players[turn].name+'. Lempar dadu!';
+ drawLudo();
+}
+function drawLudo(){
+ const wrap=document.getElementById('ludoPlayers');
+ wrap.innerHTML='';
+ players.forEach((p,pi)=>{
+  const box=document.createElement('div');
+  box.className='player '+(pi===turn&&!finished?'turn':'');
+  box.innerHTML='<strong class="'+p.css+'">'+p.symbol+' '+p.name+'</strong><div class="pieces"></div>';
+  const pieces=box.querySelector('.pieces');
+  p.tokens.forEach((pos,ti)=>{
+   const b=document.createElement('button');
+   b.className='piece';
+   b.textContent=pos===-1?'🏠':pos===57?'🏆':'● '+pos;
+   b.title='Pion '+(ti+1);
+   b.disabled=!(waiting&&pi===turn&&((pos===-1&&dice===6)||(pos>=0&&pos<57&&pos+dice<=57)));
+   b.onclick=()=>moveToken(pi,ti);
+   pieces.appendChild(b);
+  });
+  wrap.appendChild(box);
+ });
+ drawTrack();
+}
+function drawTrack(){
+ const track=document.getElementById('track');
+ track.innerHTML='';
+ for(let n=0;n<52;n++){
+  const cell=document.createElement('div');
+  cell.className='cell'+([0,13,26,39].includes(n)?' safe':'');
+  let occupants=[];
+  players.forEach(p=>p.tokens.forEach((t,ti)=>{
+   if(t>=0&&t<51&&(p.start+t)%52===n)occupants.push(p.symbol);
+  }));
+  cell.innerHTML='<span class="mini">'+(occupants.join('')||((n%13===0)?'★':'·'))+'</span>';
+  cell.title='Petak '+(n+1);
+  track.appendChild(cell);
+ }
+ for(let i=0;i<4;i++){
+  const cell=document.createElement('div');
+  cell.className='cell';
+  cell.style.background=['#612d38','#245b42','#665a28','#244c70'][i];
+  cell.textContent=['🔴','🟢','🟡','🔵'][i]+' HOME';
+  track.appendChild(cell);
+ }
+}
+resetLudo();
+</script>
+</body>
+</html>
