@@ -1,118 +1,96 @@
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:020024,50:090979,100:00D4FF&height=220&section=header&text=SAEFUL%20MUSLIM&fontSize=48&fontColor=ffffff&fontAlignY=38&desc=SFL%20ROBOTICS%20%7C%20TECHNOLOGY%20%7C%20INNOVATION&descAlignY=60&descSize=15" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:020617,50:075985,100:06b6d4&height=220&section=header&text=SAEFUL%20MUSLIM&fontSize=48&fontColor=ffffff&fontAlignY=38&desc=SFL%20ROBOTICS%20%7C%20ENGINEERING%20%7C%20CREATIVITY&descAlignY=60&animation=fadeIn" width="100%"/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2500&pause=700&color=00D4FF&center=true&vCenter=true&width=700&lines=ELECTRONICS+ENGINEERING;ROBOTICS+%26+AUTOMATION;ARDUINO+%7C+IOT+%7C+MICROCONTROLLERS;WEB+DEVELOPMENT+%26+PROGRAMMING;INNOVATE.+BUILD.+CREATE." />
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=600&size=20&pause=1000&color=00D9FF&center=true&vCenter=true&width=700&lines=AUTOMOTIVE+TECHNICIAN;3D+DESIGNER+%7C+AUTODESK+3DS+MAX;ELECTRONICS+%26+ARDUINO+DEVELOPER;ROBOTICS+%26+AUTOMATION;CREATIVE+TECHNOLOGY+ENTHUSIAST" />
 
-<br/>
+<br>
 
-<img src="https://img.shields.io/badge/PROFILE-SFL%20ROBOTICS-00D4FF?style=for-the-badge&logo=github&logoColor=white"/>
-<img src="https://img.shields.io/badge/FOCUS-ENGINEERING-7B2FF7?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/MODE-INNOVATION-00C853?style=for-the-badge"/>
-
-<br/><br/>
-
-<a href="https://github.com/saipulmuslim378-jpg">
-<img src="https://komarev.com/ghpvc/?username=saipulmuslim378-jpg&style=for-the-badge&color=00D4FF&label=PROFILE+VIEWS"/>
-</a>
+<img src="https://img.shields.io/badge/PROFILE-SAEFUL%20MUSLIM-06b6d4?style=for-the-badge&logo=github&logoColor=white"/>
+<img src="https://img.shields.io/badge/BRAND-SFL%20ROBOTICS-0ea5e9?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/STATUS-ALWAYS%20LEARNING-22c55e?style=for-the-badge"/>
 
 </div>
 
 ---
 
-## 👨‍🚀 ABOUT ME
+## 👨‍💻 ABOUT ME
 
-```text
-Name       : Saeful Muslim
-Username   : saipulmuslim378-jpg
-Field      : Electronics & Technology
-Interest   : Robotics, Programming, Automation
-Mission    : Turning Ideas Into Innovation
-```
+Hello! I'm **Saeful Muslim**, a technology enthusiast who combines engineering, creativity, and practical skills.
 
-Hello! Welcome to my GitHub profile.
+I enjoy building things, exploring technology, designing 3D objects, developing electronic systems, and solving real-world problems.
 
-I am passionate about technology, electronics, programming, robotics, and engineering innovation.
-
-I enjoy developing projects that combine hardware and software to create useful real-world solutions.
-
-- 🤖 Robotics & Automation
-- ⚡ Electronics & Microcontrollers
-- 💻 Software & Web Development
-- 📡 Internet of Things (IoT)
-- 🔬 Engineering Experiments
-- 🚀 Continuous Learning & Innovation
+**My interests:**
+- 🚗 Automotive repair and mechanical engineering
+- 🧊 3D modeling and design using Autodesk 3ds Max
+- ⚡ Electronics, Arduino, and microcontrollers
+- 🤖 Robotics and automation systems
+- 💻 Software development and web programming
+- 🛠️ Creative engineering and innovation
 
 ---
 
-## ⚙️ TECHNOLOGY & SKILLS
+## 🧠 SKILLS & TECHNOLOGIES
 
 <div align="center">
 
-### PROGRAMMING
-
-<img src="https://skillicons.dev/icons?i=html,css,js,python,java,cpp"/>
-
-### DEVELOPMENT TOOLS
-
-<img src="https://skillicons.dev/icons?i=vscode,github,git,firebase,arduino"/>
-
-### ENGINEERING
-
-<img src="https://img.shields.io/badge/ARDUINO-00979D?style=for-the-badge&logo=arduino&logoColor=white"/>
-<img src="https://img.shields.io/badge/ESP32-323232?style=for-the-badge&logo=espressif&logoColor=white"/>
-<img src="https://img.shields.io/badge/ROBOTICS-7B2FF7?style=for-the-badge&logo=robotframework&logoColor=white"/>
-<img src="https://img.shields.io/badge/IOT-00D4FF?style=for-the-badge&logo=internetofthings&logoColor=white"/>
+| FIELD | SKILLS |
+|---|---|
+| 🚗 Automotive | Car repair, mechanical troubleshooting |
+| 🧊 3D Design | Autodesk 3ds Max, 3D modeling |
+| ⚡ Electronics | Arduino, sensors, microcontrollers |
+| 🤖 Robotics | Servo motors, automation, robotics |
+| 💻 Programming | HTML, CSS, JavaScript, Python |
+| 🔧 Tools | VS Code, Git, GitHub |
 
 </div>
 
----
+## ⚙️ TECH STACK
+
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=html,css,js,python,arduino,github,git,vscode&theme=dark" />
+
+</div>
 
 ## 🚀 FEATURED PROJECTS
 
-<div align="center">
+- 🤖 **SFL Robotics** — Robotics and automation experiments.
+- ⚡ **RGB Monitoring System** — Arduino-based RGB control and monitoring.
+- 🦾 **Robotic Welding Simulator** — Interactive welding simulation.
+- 🧊 **3D Design Studio** — 3D modeling and creative object design.
+- 💻 **Web Development** — Interactive websites and applications.
 
-<a href="https://github.com/saipulmuslim378-jpg">
-<img src="https://github-readme-stats.vercel.app/api?username=saipulmuslim378-jpg&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" width="49%"/>
-</a>
-
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=saipulmuslim378-jpg&layout=compact&theme=tokyonight&hide_border=true" width="49%"/>
-
-</div>
-
-### PROJECT INTERESTS
-
-| Category | Development |
-|---|---|
-| 🤖 Robotics | Robotic Arm & Welding Automation |
-| ⚡ Electronics | Arduino & Microcontroller |
-| 🌐 Software | Web Application Development |
-| 📡 IoT | Smart Monitoring Systems |
-| 🔐 Cybersecurity | Network Security & Digital Technology |
-| 🎨 3D Design | Engineering Visualization |
-
----
-
-## 📈 GITHUB ACTIVITY
+## 📊 GITHUB STATISTICS
 
 <div align="center">
 
-<img src="https://streak-stats.demolab.com?user=saipulmuslim378-jpg&theme=tokyonight&hide_border=true" width="80%"/>
+<img height="165" src="https://github-readme-stats.vercel.app/api?username=saipulmuslim378-jpg&show_icons=true&theme=tokyonight&hide_border=true&count_private=true"/>
 
-<br/><br/>
+<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=saipulmuslim378-jpg&layout=compact&theme=tokyonight&hide_border=true"/>
 
-<img src="https://github-profile-trophy.vercel.app/?username=saipulmuslim378-jpg&theme=tokyonight&no-frame=true&no-bg=true&column=6" width="100%"/>
+<img width="95%" src="https://streak-stats.demolab.com?user=saipulmuslim378-jpg&theme=tokyonight&hide_border=true"/>
 
 </div>
-
----
 
 ## 🐍 CONTRIBUTION SNAKE
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/saipulmuslim378-jpg/saipulmuslim378-jpg/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Contribution Snake"/>
+<img src="https://raw.githubusercontent.com/saipulmuslim378-jpg/saipulmuslim378-jpg/output/github-contribution-grid-snake-dark.svg" width="100%" alt="GitHub contribution snake"/>
+
+</div>
+
+## 🎯 MY PHILOSOPHY
+
+<div align="center">
+
+### "LEARN • CREATE • INNOVATE • BUILD"
+
+*Turning ideas into reality through technology and creativity.*
+
+**SFL ROBOTICS — THINK BEYOND LIMITS**
 
 </div>
 
@@ -120,16 +98,8 @@ I enjoy developing projects that combine hardware and software to create useful 
 
 <div align="center">
 
-## 🌌 CONNECT WITH ME
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:06b6d4,50:075985,100:020617&height=120&section=footer"/>
 
-<a href="https://github.com/saipulmuslim378-jpg">
-<img src="https://img.shields.io/badge/GITHUB-FOLLOW%20ME-181717?style=for-the-badge&logo=github"/>
-</a>
-
-<br/><br/>
-
-### ⚡ DREAM BIG. BUILD SMART. CREATE THE FUTURE.
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00D4FF,50:090979,100:020024&height=130&section=footer"/>
+<sub>© 2026 SAEFUL MUSLIM | SFL ROBOTICS</sub>
 
 </div>
